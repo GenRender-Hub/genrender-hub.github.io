@@ -200,8 +200,9 @@
       s06_desc: "Help keep this living catalog current as new Tier-3 renderers, streaming runtimes, and adherence benchmarks appear.",
       bib_card_head: "BibTeX · Survey Citation",
       contrib_title: "Submit a Paper or Correction",
-      contrib_desc: "Open a Pull Request on <b>GenRender-Hub/Awesome-Generative-Renderers</b> with a verified arXiv link, tier placement, and BibTeX entry.",
-      contrib_btn1: "Open Issue / PR ↗",
+      contrib_desc: "Fill in a short form with the section, links, and BibTeX, and the maintainers add the entry. Pull requests to <b>GenRender-Hub/Awesome-Generative-Renderers</b> follow its PR template.",
+      contrib_btn1: "📄 Submit a Paper ↗",
+      contrib_btn4: "✏️ Report a Correction ↗",
       contrib_btn2: "Email Lead",
       contrib_btn3: "🤗 Upvote on Daily Papers",
 
@@ -415,8 +416,9 @@
       s06_desc: "随着新一代 Tier-3 生成式渲染器、实时流式运行时与遵循度评测基准不断涌现，诚邀社区研究者一起持续更新这份开源目录。",
       bib_card_head: "BibTeX · 综述标准引用格式",
       contrib_title: "补充新工作或提交勘误",
-      contrib_desc: "欢迎在 <b>GenRender-Hub/Awesome-Generative-Renderers</b> 提交 Issue 或 Pull Request，附上核验过的 arXiv 链接、所属规格层级与 BibTeX 条目。",
-      contrib_btn1: "提交 Issue / PR ↗",
+      contrib_desc: "填写一份简短表单（所属章节、链接与 BibTeX），维护者会把条目加入列表；也可以按 PR 模板直接向 <b>GenRender-Hub/Awesome-Generative-Renderers</b> 提交 Pull Request。",
+      contrib_btn1: "📄 提交论文 ↗",
+      contrib_btn4: "✏️ 提交勘误 ↗",
       contrib_btn2: "邮件联系负责人",
       contrib_btn3: "🤗 到 Daily Papers 点赞",
 
