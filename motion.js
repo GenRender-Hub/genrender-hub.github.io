@@ -249,12 +249,13 @@
     const num = $("#stat-stars");
     const svg = $(".stars-spark");
     const navN = $$(".gh-star-n");
-    let times = [];
+    let times = [], floor = 0;
     try {
       const data = await (await fetch("data/stars.json")).json();
       times = (data.starred_at || []).map((t) => Date.parse(t)).filter(Number.isFinite).sort((a, b) => a - b);
+      floor = Number(data.count) || 0;
     } catch (e) { /* keep empty */ }
-    let total = times.length;
+    let total = Math.max(floor, times.length);
     try {
       const r = await fetch("https://api.github.com/repos/GenRender-Hub/Awesome-Generative-Renderers", { headers: { Accept: "application/vnd.github+json" } });
       if (r.ok) {
