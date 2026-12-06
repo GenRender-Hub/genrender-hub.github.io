@@ -1,0 +1,67 @@
+name: Refresh star count
+
+# Rebuilds data/stars.json (the star timestamps the homepage reads) from the
+# Awesome-Generative-Renderers stargazers, so the count stays current even when a
+# visitor's own GitHub API request is rate-limited. Runs daily and on demand.
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 04:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-stars
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild data/stars.json from stargazers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate -H "Accept: application/vnd.github.star+json" \
+            "/repos/GenRender-Hub/Awesome-Generative-Renderers/stargazers?per_page=100" \
+            --jq '.[].starred_at' > /tmp/sg.txt
+          python3 - <<'PY'
+          import json, datetime, os
+          times = sorted(l.strip() for l in open('/tmp/sg.txt') if l.strip())
+          old = []
+          if os.path.exists('data/stars.json'):
+              try:
+                  old = json.load(open('data/stars.json')).get('starred_at', [])
+              except Exception:
+                  pass
+          if times and times == old:
+              print(f"No change ({len(times)} stars).")
+              raise SystemExit(0)
+          if not times:
+              print("Fetched zero stargazers; leaving the file untouched.")
+              raise SystemExit(0)
+          data = {
+              "repo": "GenRender-Hub/Awesome-Generative-Renderers",
+              "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "starred_at": times,
+          }
+          with open('data/stars.json', 'w') as f:
+              json.dump(data, f, indent=2)
+              f.write('\n')
+          print(f"Updated to {len(times)} stars (was {len(old)}).")
+          PY
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/stars.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stars.json
+          git commit -m "chore: refresh star count [skip ci]"
+          git push
