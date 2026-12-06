@@ -1,8 +1,10 @@
 name: Refresh star count
 
-# Rebuilds data/stars.json (the star timestamps the homepage reads) from the
-# Awesome-Generative-Renderers stargazers, so the count stays current even when a
-# visitor's own GitHub API request is rate-limited. Runs daily and on demand.
+# Keeps data/stars.json's "count" current from the Awesome-Generative-Renderers star
+# total, so the homepage stays accurate even when a visitor's own GitHub API request is
+# rate-limited. The star total is public, so this reads it unauthenticated (the per-timestamp
+# stargazer list would need a token the run cannot use across repositories). The starred_at
+# history is left untouched and still drives the curve. Runs daily and on demand.
 on:
   schedule:
     - cron: "17 4 * * *"   # 04:17 UTC daily
@@ -21,65 +23,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Stargazers are public, so this reads them unauthenticated. The run token is
-      # scoped to this repository and cannot read the other repo's stargazers (HTTP 403),
-      # and one daily request stays well under the unauthenticated rate limit.
-      - name: Rebuild data/stars.json from stargazers
+      - name: Refresh the star count in data/stars.json
         run: |
           python3 - <<'PY'
-          import json, os, time, datetime, urllib.request, urllib.error
+          import json, time, datetime, urllib.request, urllib.error
 
           REPO = "GenRender-Hub/Awesome-Generative-Renderers"
-          HDR = {"Accept": "application/vnd.github.star+json",
-                 "User-Agent": "genrender-hub-star-refresh",
-                 "X-GitHub-Api-Version": "2022-11-28"}
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{REPO}",
+              headers={"Accept": "application/vnd.github+json",
+                       "User-Agent": "genrender-hub-star-refresh",
+                       "X-GitHub-Api-Version": "2022-11-28"})
 
-          def fetch():
-              out, page = [], 1
-              while True:
-                  url = f"https://api.github.com/repos/{REPO}/stargazers?per_page=100&page={page}"
-                  req = urllib.request.Request(url, headers=HDR)
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      batch = json.load(r)
-                  if not batch:
-                      break
-                  out += [x["starred_at"] for x in batch]
-                  page += 1
-              return sorted(out)
-
-          times = []
+          count = None
           for attempt in range(1, 6):
               try:
-                  times = fetch()
-                  if times:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      count = json.load(r).get("stargazers_count")
+                  if isinstance(count, int):
                       break
               except urllib.error.URLError as e:
                   print(f"attempt {attempt} failed: {e}")
                   time.sleep(attempt * 10)
 
-          if not times:
-              print("Could not fetch stargazers; leaving the file untouched.")
+          if not isinstance(count, int):
+              print("Could not fetch the star count; leaving the file untouched.")
               raise SystemExit(0)
 
-          old = []
-          if os.path.exists("data/stars.json"):
-              try:
-                  old = json.load(open("data/stars.json")).get("starred_at", [])
-              except Exception:
-                  pass
-          if times == old:
-              print(f"No change ({len(times)} stars).")
+          data = json.load(open("data/stars.json"))
+          if data.get("count") == count:
+              print(f"No change ({count} stars).")
               raise SystemExit(0)
 
-          data = {
-              "repo": REPO,
-              "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "starred_at": times,
-          }
+          data["count"] = count
+          data["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           with open("data/stars.json", "w") as f:
               json.dump(data, f, indent=2)
               f.write("\n")
-          print(f"Updated to {len(times)} stars (was {len(old)}).")
+          print(f"Updated count to {count}.")
           PY
 
       - name: Commit if changed
