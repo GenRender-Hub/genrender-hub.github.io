@@ -182,7 +182,7 @@
       lib_all_years: "All years",
       lib_rt_lbl: "Real-time systems only",
       lib_reset: "Reset all filters",
-      lib_dl: "↓ Download references.bib (347+3)",
+      lib_dl: "↓ Download references.bib (347+4)",
       lib_ph: "Search title, author, arXiv ID, backbone, benchmark...",
       sort_newest: "Newest first",
       sort_oldest: "Oldest first",
@@ -398,7 +398,7 @@
       lib_all_years: "全部年份",
       lib_rt_lbl: "仅看实时交互系统",
       lib_reset: "重置全部筛选条件",
-      lib_dl: "↓ 下载完整 references.bib (347+3)",
+      lib_dl: "↓ 下载完整 references.bib (347+4)",
       lib_ph: "搜索论文标题、作者、arXiv 编号、基座模型、评测基准...",
       sort_newest: "最新发表优先",
       sort_oldest: "最早发表优先",
@@ -914,6 +914,7 @@
 
   /* ---------- Shot 05: All 29 Benchmark Summaries in Idiomatic Chinese ---------- */
   const ZH_BENCHMARKS = {
+    jiang2026previsworld: "第 1–3 阶段：规格构造、规格渲染到成片全链路评测 · 任务细则、代理视频与源素材核对 · 3 级代理细度 × 3 种输入",
     huang2026prowbench: "第 2 阶段：规格渲染评测 · 对比引擎真值日志 · 覆盖 5 大遵循度子集",
     hou2026worlddraft: "第 2 阶段：规格渲染评测 · 对比仿真状态与反事实冲突文本 · 48 个世界",
     hu2026wmeval: "第 3 阶段：终局视频与系统评测 · 对比 Unity 轨迹与日志 · 6 大维度",
