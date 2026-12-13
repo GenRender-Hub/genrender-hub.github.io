@@ -21,6 +21,7 @@
       hero_title: "Video Models as Generative Renderers",
       hero_sub: "Foundations, Interfaces, Systems, and Beyond",
       hero_oneliner: "Upstream <b>engines, directors, and simulators</b> decide what happens next — the <b>video model</b> renders what it looks like.",
+      hero_media: "<b>Media</b> 新智元 (WeChat)",
       ch1: "Ramp Physics",
       ch2: "Courtyard Duel",
       ch3: "Embodied Grasp",
@@ -44,6 +45,7 @@
       act_bib: "Copy BibTeX",
       act_bib_done: "Copied ✓",
       act_refs: "All 347 references (.bib)",
+      act_media: "Media (新智元)",
 
       aff_html:
         "<span><sup>1</sup>CUHK</span><span><sup>2</sup>HKUST(GZ)</span><span><sup>3</sup>SJTU</span>" +
@@ -212,6 +214,7 @@
       foot_rewind: '<span aria-hidden="true">⟲</span> Rewind to the first frame',
       foot_copy: "GenRender-Hub · Video Models as Generative Renderers (2026)",
       foot_gh: "GitHub Repo",
+      foot_media: "Media (新智元)",
 
       hud_shot: "Shot",
       hud_chapters: {
@@ -237,6 +240,7 @@
       hero_title: "当视频模型成为生成式渲染器",
       hero_sub: "基础理论、条件接口、流式系统与前沿展望",
       hero_oneliner: "由上游的<b>引擎、导演与仿真器</b>决定下一秒发生什么——由<b>视频模型</b>负责将其忠实渲染成逼真画面。",
+      hero_media: "<b>新智元</b> 微信报道",
       ch1: "斜坡碰撞",
       ch2: "庭院对决",
       ch3: "具身抓取",
@@ -260,6 +264,7 @@
       act_bib: "复制 BibTeX",
       act_bib_done: "已复制 ✓",
       act_refs: "全部 347 篇文献 (.bib)",
+      act_media: "新智元报道 (微信)",
 
       aff_html:
         "<span><sup>1</sup>香港中文大学</span><span><sup>2</sup>香港科技大学(广州)</span><span><sup>3</sup>上海交通大学</span>" +
@@ -428,6 +433,7 @@
       foot_rewind: '<span aria-hidden="true">⟲</span> 倒带回到第一帧',
       foot_copy: "GenRender-Hub · 当视频模型成为生成式渲染器 (2026)",
       foot_gh: "GitHub 仓库",
+      foot_media: "新智元报道",
 
       hud_shot: "镜头",
       hud_chapters: {
