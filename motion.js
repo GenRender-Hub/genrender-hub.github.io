@@ -249,10 +249,13 @@
     const num = $("#stat-stars");
     const svg = $(".stars-spark");
     const navN = $$(".gh-star-n");
-    let times = [], floor = 0;
+    let times = [], samples = [], floor = 0;
     try {
       const data = await (await fetch("data/stars.json")).json();
       times = (data.starred_at || []).map((t) => Date.parse(t)).filter(Number.isFinite).sort((a, b) => a - b);
+      // Daily totals recorded after the exported timestamps (the per-star list needs auth).
+      samples = (data.samples || []).map((s) => [Date.parse(s.t), Number(s.n)])
+        .filter(([t, n]) => Number.isFinite(t) && Number.isFinite(n)).sort((a, b) => a[0] - b[0]);
       floor = Number(data.count) || 0;
     } catch (e) { /* keep empty */ }
     let total = Math.max(floor, times.length);
@@ -269,12 +272,15 @@
     if (!svg || !times.length) return;
     const now = Date.now();
     const pts = times.map((t, i) => [t, i + 1]);
+    const lastT = pts.length ? pts[pts.length - 1][0] : -Infinity;
+    samples.forEach(([t, n]) => { if (t > lastT && t < now) pts.push([t, n]); });
     pts.push([now, total]);
     const t0 = pts[0][0];
     const t1 = Math.max(now, t0 + 1);
     const W = 132, H = 36, pad = 2;
     const X = (t) => pad + ((t - t0) / (t1 - t0)) * (W - 2 * pad);
-    const Y = (n) => H - pad - (n / total) * (H - 2 * pad);
+    const top = Math.max(total, ...pts.map((p) => p[1]));
+    const Y = (n) => H - pad - (n / top) * (H - 2 * pad);
     let d = "M" + X(t0).toFixed(1) + " " + Y(0).toFixed(1);
     pts.forEach(([t, n]) => { d += " H" + X(t).toFixed(1) + " V" + Y(n).toFixed(1); });
     d += " H" + X(t1).toFixed(1);

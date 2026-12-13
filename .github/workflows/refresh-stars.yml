@@ -1,10 +1,12 @@
 name: Refresh star count
 
-# Keeps data/stars.json's "count" current from the Awesome-Generative-Renderers star
-# total, so the homepage stays accurate even when a visitor's own GitHub API request is
-# rate-limited. The star total is public, so this reads it unauthenticated (the per-timestamp
-# stargazer list would need a token the run cannot use across repositories). The starred_at
-# history is left untouched and still drives the curve. Runs daily and on demand.
+# Keeps data/stars.json current from the Awesome-Generative-Renderers star total, so the
+# homepage number and curve stay accurate even when a visitor's own GitHub API request is
+# rate-limited. The per-star timestamp list now requires authentication that this run cannot
+# use across repositories, so the run reads only the public total (no auth) and appends a
+# dated sample whenever it changes; the curve uses the exported timestamps first and these
+# daily samples after them. It also writes the number into index.html so the page does not
+# flash an old value before the script runs. Runs daily and on demand.
 on:
   schedule:
     - cron: "17 4 * * *"   # 04:17 UTC daily
@@ -51,26 +53,35 @@ jobs:
               raise SystemExit(0)
 
           data = json.load(open("data/stars.json"))
-          if data.get("count") == count:
+          known = max([data.get("count") or 0] + [s["n"] for s in data.get("samples", [])])
+          if count == known:
               print(f"No change ({count} stars).")
               raise SystemExit(0)
 
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
           data["count"] = count
-          data["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          data["updated"] = now
+          data.setdefault("samples", []).append({"t": now, "n": count})
           with open("data/stars.json", "w") as f:
               json.dump(data, f, indent=2)
               f.write("\n")
+
+          import re
+          html = open("index.html", encoding="utf-8").read()
+          html2 = re.sub(r'(<strong id="stat-stars">)\d+(</strong>)', rf"\g<1>{count}\g<2>", html)
+          if html2 != html:
+              open("index.html", "w", encoding="utf-8").write(html2)
           print(f"Updated count to {count}.")
           PY
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/stars.json; then
+          if git diff --quiet -- data/stars.json index.html; then
             echo "Nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stars.json
+          git add data/stars.json index.html
           git commit -m "chore: refresh star count [skip ci]"
           git push
