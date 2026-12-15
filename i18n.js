@@ -182,7 +182,7 @@
       lib_all_years: "All years",
       lib_rt_lbl: "Real-time systems only",
       lib_reset: "Reset all filters",
-      lib_dl: "↓ Download references.bib (347+18)",
+      lib_dl: "↓ Download references.bib (347+19)",
       lib_ph: "Search title, author, arXiv ID, backbone, benchmark...",
       sort_newest: "Newest first",
       sort_oldest: "Oldest first",
@@ -398,7 +398,7 @@
       lib_all_years: "全部年份",
       lib_rt_lbl: "仅看实时交互系统",
       lib_reset: "重置全部筛选条件",
-      lib_dl: "↓ 下载完整 references.bib (347+18)",
+      lib_dl: "↓ 下载完整 references.bib (347+19)",
       lib_ph: "搜索论文标题、作者、arXiv 编号、基座模型、评测基准...",
       sort_newest: "最新发表优先",
       sort_oldest: "最早发表优先",
@@ -1019,6 +1019,7 @@
       });
     },
     paperSummaryZh(p) {
+      if (p.key === "burgert2025gowiththeflow") return "根据用户指定的轨迹或参考视频计算光流，用它扭曲初始噪声，引导物体和相机运动。实时性仅指噪声变形。";
       if (ZH_SYSTEMS[p.key]) {
         const z = ZH_SYSTEMS[p.key];
         return `${z[0]} · ${z[1]} · ${z[3]}`;
