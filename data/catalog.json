@@ -2,7 +2,7 @@
   "meta": {
     "title": "Video Models as Generative Renderers",
     "subtitle": "Foundations, Interfaces, Systems, and Beyond",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "contact": "xyli@se.cuhk.edu.hk",
     "homepage": "https://genrender-hub.github.io/",
     "repo": "https://github.com/GenRender-Hub/Awesome-Generative-Renderers",
@@ -877,6 +877,30 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@inproceedings{chang2025ai3drender,\n  author = {Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam},\n  title = {{AI3D Co-Create with AI3D Render}},\n  booktitle = {Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Appy Hour},\n  year = {2025},\n  pages = {1--3},\n  doi = {10.1145/3721260.3733979},\n  url = {https://doi.org/10.1145/3721260.3733979}\n}"
+    },
+    {
+      "kind": "system",
+      "community": true,
+      "name": "DominoPlanner",
+      "tier": "T3a",
+      "key": "huang2026dominoplanner",
+      "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+      "authors": "Huang, Jinfa and Xie, Yusheng and Gao, Yipeng and Sun, Junzhe and Xiong, Tianyi and Liu, Chenxi and Wang, Tan and You, Quanzeng and Shah, Mubarak and Thabet, Ali and Luo, Jiebo",
+      "year": "2026",
+      "date": "2026-12",
+      "url": "https://arxiv.org/abs/2612.02403",
+      "eprint": "2612.02403",
+      "project_url": "https://infaaa.github.io/DominoPlanner/",
+      "backbone": "Frozen LTX-2.5; Wan2.1-VACE 1.3B/14B",
+      "upstream": "Contacts, event order, dynamics, layout, camera",
+      "inputs": "Edge reference video, keyframes, first frame, verified caption",
+      "state_owner": "Code tools executed by PhyHarness",
+      "injection": "Frozen LTX-2.5 IC-LoRA / Wan2.1-VACE Canny control",
+      "injection_family": "In-Context / Ref Seq",
+      "training_data": "None for generators; planner on DominoPlanner-100K",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{huang2026dominoplanner,\n  author = {Huang, Jinfa and Xie, Yusheng and Gao, Yipeng and Sun, Junzhe and Xiong, Tianyi and Liu, Chenxi and Wang, Tan and You, Quanzeng and Shah, Mubarak and Thabet, Ali and Luo, Jiebo},\n  title = {{DominoPlanner: Making Physical Dynamics Programmable in Video Generation}},\n  journal = {arXiv preprint arXiv:2612.02403},\n  year = {2026},\n  eprint = {2612.02403},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.02403}\n}"
     },
     {
       "kind": "system",
@@ -2616,6 +2640,24 @@
       "breakdown": "4 types × 3 clay reps",
       "cases": "200",
       "bibtex": "@article{kwan2026claybench,\n  author = {Kwan, Hohin and Kong, Xianghao and Yang, Songlin and Yang, Xuyi and Zhang, Zeyu and Zhang, Lvmin and Rao, Anyi},\n  title = {{ClayBench: Evaluating Text-to-Clay-to-Video Generation}},\n  journal = {arXiv preprint arXiv:2611.40848},\n  year = {2026},\n  eprint = {2611.40848},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2611.40848}\n}"
+    },
+    {
+      "kind": "benchmark",
+      "community": true,
+      "name": "OpenS2V-Nexus",
+      "tier": "Benchmark",
+      "stage": "Stage 2: Rendering",
+      "key": "yuan2025opens2v",
+      "title": "OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation",
+      "authors": "Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2505.20292",
+      "eprint": "2505.20292",
+      "output_type": "Clip",
+      "reference": "Subject refs; text",
+      "breakdown": "7 categories",
+      "cases": "180",
+      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}"
     }
   ],
   "papers": [
@@ -4511,7 +4553,7 @@
     },
     {
       "key": "yuan2025opens2v",
-      "name": "",
+      "name": "OpenS2V-Nexus",
       "title": "OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation",
       "authors": "Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li",
       "year": "2025",
@@ -4519,10 +4561,11 @@
       "eprint": "2505.20292",
       "url": "https://arxiv.org/abs/2505.20292",
       "track": "Benchmark",
-      "summary": "arXiv",
+      "summary": "OpenS2V-Eval measures subject consistency, naturalness and text alignment across seven categories. OpenS2V-5M provides training data.",
       "realtime": false,
       "realtime_note": "",
-      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}"
+      "bibtex": "@misc{yuan2025opens2v,\n  author = {Yuan, Shenghai and He, Xianyi and Deng, Yufan and Ye, Yang and Huang, Jinfa and Lin, Bin and Luo, Jiebo and Yuan, Li},\n  title = {{OpenS2V-Nexus: A Detailed Benchmark and Million-Scale Dataset for Subject-to-Video Generation}},\n  howpublished = {arXiv preprint arXiv:2505.20292},\n  year = {2025},\n  eprint = {2505.20292},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2505.20292}\n}",
+      "project_url": "https://pku-yuangroup.github.io/OpenS2V-Nexus/"
     },
     {
       "key": "chen2025phantomdata",
@@ -6477,7 +6520,7 @@
     },
     {
       "key": "yuan2026helios",
-      "name": "",
+      "name": "Helios",
       "title": "Helios: Real Real-Time Long Video Generation Model",
       "authors": "Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li",
       "year": "2026",
@@ -6485,10 +6528,11 @@
       "eprint": "2603.04379",
       "url": "https://arxiv.org/abs/2603.04379",
       "track": "Systems & Training",
-      "summary": "arXiv",
-      "realtime": false,
-      "realtime_note": "",
-      "bibtex": "@misc{yuan2026helios,\n  author = {Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li},\n  title = {{Helios: Real Real-Time Long Video Generation Model}},\n  howpublished = {arXiv preprint arXiv:2603.04379},\n  year = {2026},\n  eprint = {2603.04379},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.04379}\n}"
+      "summary": "Helios generates minute-long videos in real time using a distilled autoregressive video diffusion model.",
+      "realtime": true,
+      "realtime_note": "19.5 FPS on one NVIDIA H100",
+      "bibtex": "@misc{yuan2026helios,\n  author = {Yuan, Shenghai and Yin, Yuanyang and Li, Zongjian and Huang, Xinwei and Yang, Xiao and Yuan, Li},\n  title = {{Helios: Real Real-Time Long Video Generation Model}},\n  howpublished = {arXiv preprint arXiv:2603.04379},\n  year = {2026},\n  eprint = {2603.04379},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2603.04379}\n}",
+      "project_url": "https://pku-yuangroup.github.io/Helios-Page/"
     },
     {
       "key": "zhang2026vidus2",
@@ -8164,6 +8208,40 @@
       "realtime": false,
       "realtime_note": "No",
       "bibtex": "@inproceedings{chang2025ai3drender,\n  author = {Chang, Yosun and Gold, Michael and Chang, Caramel @corgi.cam},\n  title = {{AI3D Co-Create with AI3D Render}},\n  booktitle = {Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Appy Hour},\n  year = {2025},\n  pages = {1--3},\n  doi = {10.1145/3721260.3733979},\n  url = {https://doi.org/10.1145/3721260.3733979}\n}"
+    },
+    {
+      "community": true,
+      "key": "huang2026dominoplanner",
+      "name": "DominoPlanner",
+      "title": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+      "authors": "Huang, Jinfa and Xie, Yusheng and Gao, Yipeng and Sun, Junzhe and Xiong, Tianyi and Liu, Chenxi and Wang, Tan and You, Quanzeng and Shah, Mubarak and Thabet, Ali and Luo, Jiebo",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2612.02403",
+      "url": "https://arxiv.org/abs/2612.02403",
+      "project_url": "https://infaaa.github.io/DominoPlanner/",
+      "track": "T3a",
+      "summary": "Contacts, event order, dynamics, layout, camera · Edge reference video, keyframes, first frame, verified caption · Frozen LTX-2.5 IC-LoRA / Wan2.1-VACE Canny control",
+      "realtime": false,
+      "realtime_note": "No",
+      "bibtex": "@article{huang2026dominoplanner,\n  author = {Huang, Jinfa and Xie, Yusheng and Gao, Yipeng and Sun, Junzhe and Xiong, Tianyi and Liu, Chenxi and Wang, Tan and You, Quanzeng and Shah, Mubarak and Thabet, Ali and Luo, Jiebo},\n  title = {{DominoPlanner: Making Physical Dynamics Programmable in Video Generation}},\n  journal = {arXiv preprint arXiv:2612.02403},\n  year = {2026},\n  eprint = {2612.02403},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2612.02403}\n}"
+    },
+    {
+      "community": true,
+      "key": "gao20263dcodeverse",
+      "name": "3DCodeVerse",
+      "title": "3DCodeVerse: Exploring 3D Worlds as Code",
+      "authors": "Gao, Yipeng and Zeng, Ziyao and Huang, Jinfa and Li, Yijiang and Xiong, Haolin and Qin, Wang and Yu, Xinlei and Yao, Youheng and Zhang, Jie and Lin, Kun-Yu and Liu, Rong and Zhao, Yinyuan and Zhao, Yajie and Guo, Meiqi and Luo, Jiebo and Shu, Lei and Ge, Yunhao and Hu, Xinyu and Itti, Laurent",
+      "year": "2026",
+      "venue": "arXiv",
+      "eprint": "2610.22341",
+      "url": "https://arxiv.org/abs/2610.22341",
+      "project_url": "https://3dcodeverse.com/",
+      "track": "Foundations & Context",
+      "summary": "Code-native 3D creation: 3DCodeVerse-2M executable 3D programs and a verification harness for coding agents",
+      "realtime": false,
+      "realtime_note": "",
+      "bibtex": "@article{gao20263dcodeverse,\n  author = {Gao, Yipeng and Zeng, Ziyao and Huang, Jinfa and Li, Yijiang and Xiong, Haolin and Qin, Wang and Yu, Xinlei and Yao, Youheng and Zhang, Jie and Lin, Kun-Yu and Liu, Rong and Zhao, Yinyuan and Zhao, Yajie and Guo, Meiqi and Luo, Jiebo and Shu, Lei and Ge, Yunhao and Hu, Xinyu and Itti, Laurent},\n  title = {{3DCodeVerse: Exploring 3D Worlds as Code}},\n  journal = {arXiv preprint arXiv:2610.22341},\n  year = {2026},\n  eprint = {2610.22341},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2610.22341}\n}"
     }
   ]
 }
